@@ -8,18 +8,21 @@ const DEFAULTS = {
 
 let settings = { ...DEFAULTS };
 
+// 목록 끝의 '다음 불러오기' 감지 요소 (ytd-: 데스크톱 www, ytm-: 모바일 m.youtube.com)
+const CONTINUATION = "ytd-continuation-item-renderer, ytm-continuation-item-renderer";
+
 // 감지 요소가 어느 영역에 있는지. 답글 '더보기'는 원래 버튼 방식이라 건드리지 않음.
 function areaOf(el) {
-  if (el.closest("ytd-comment-replies-renderer")) return null;
-  if (el.closest("ytd-comments")) return "stopComments";
-  if (el.closest("#related")) return "stopRelated";
-  if (el.closest("ytd-browse, ytd-search")) return "stopFeed";
+  if (el.closest("ytd-comment-replies-renderer, ytm-comment-replies-renderer")) return null;
+  if (el.closest('ytd-comments, [section-identifier="comment-item-section"]')) return "stopComments";
+  if (el.closest('#related, .related-items-container, [section-identifier="related-items"]')) return "stopRelated";
+  if (el.closest("ytd-browse, ytd-search, ytm-browse, ytm-search")) return "stopFeed";
   return null;
 }
 
 function scan() {
   // 감지 요소 옆에 '더 보기' 버튼 달기
-  for (const el of document.querySelectorAll("ytd-continuation-item-renderer")) {
+  for (const el of document.querySelectorAll(CONTINUATION)) {
     const area = areaOf(el);
     if (!area) continue;
     el.classList.add("hyr-scope");
@@ -43,7 +46,7 @@ function scan() {
   // 짝을 잃은 버튼 정리
   for (const btn of document.querySelectorAll(".hyr-more")) {
     const next = btn.nextElementSibling;
-    if (!next || next.tagName !== "YTD-CONTINUATION-ITEM-RENDERER") btn.remove();
+    if (!next || !next.matches(CONTINUATION)) btn.remove();
   }
 }
 

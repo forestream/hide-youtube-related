@@ -1,23 +1,34 @@
 /* 관련 영상 숨기기 */
-html.hyr-hide-related ytd-watch-flexy #related {
+html.hyr-hide-related ytd-watch-flexy #related,
+html.hyr-hide-related ytm-watch .related-items-container,
+html.hyr-hide-related ytm-watch ytm-item-section-renderer[section-identifier="related-items"] {
   display: none !important;
 }
 
-/* 썸네일 흑백 */
-html.hyr-thumb-grayscale yt-thumbnail-view-model {
+/* 썸네일 흑백 (모바일: ytm-thumbnail-cover, 채널 목록: ytm-compact-thumbnail) */
+html.hyr-thumb-grayscale yt-thumbnail-view-model,
+html.hyr-thumb-grayscale ytm-thumbnail-cover,
+html.hyr-thumb-grayscale ytm-compact-thumbnail {
   filter: grayscale(100%) !important;
 }
 
 /* 썸네일 회색 박스 */
-html.hyr-thumb-box yt-thumbnail-view-model {
+html.hyr-thumb-box yt-thumbnail-view-model,
+html.hyr-thumb-box ytm-thumbnail-cover,
+html.hyr-thumb-box ytm-compact-thumbnail {
   background: #888 !important;
 }
-html.hyr-thumb-box yt-thumbnail-view-model img {
+html.hyr-thumb-box yt-thumbnail-view-model img,
+html.hyr-thumb-box ytm-thumbnail-cover img,
+html.hyr-thumb-box ytm-compact-thumbnail img {
   opacity: 0 !important;
 }
 
 /* 썸네일 숨기기: 일반 영상·Shorts 모두 썸네일 링크를 숨겨 제목만 남김 */
-html.hyr-thumb-hide a:has(yt-thumbnail-view-model) {
+html.hyr-thumb-hide a:has(yt-thumbnail-view-model),
+html.hyr-thumb-hide a.media-item-thumbnail-container:has(ytm-thumbnail-cover),
+html.hyr-thumb-hide a:has(> ytm-thumbnail-cover),
+html.hyr-thumb-hide a:has(> ytm-compact-thumbnail) {
   display: none !important;
 }
 
@@ -25,7 +36,12 @@ html.hyr-thumb-hide a:has(yt-thumbnail-view-model) {
 html.hyr-stop-comments ytd-comments ytd-continuation-item-renderer.hyr-scope:not(.hyr-allow),
 html.hyr-stop-related #related ytd-continuation-item-renderer.hyr-scope:not(.hyr-allow),
 html.hyr-stop-feed ytd-browse ytd-continuation-item-renderer.hyr-scope:not(.hyr-allow),
-html.hyr-stop-feed ytd-search ytd-continuation-item-renderer.hyr-scope:not(.hyr-allow) {
+html.hyr-stop-feed ytd-search ytd-continuation-item-renderer.hyr-scope:not(.hyr-allow),
+html.hyr-stop-comments [section-identifier="comment-item-section"] ytm-continuation-item-renderer.hyr-scope:not(.hyr-allow),
+html.hyr-stop-related .related-items-container ytm-continuation-item-renderer.hyr-scope:not(.hyr-allow),
+html.hyr-stop-related [section-identifier="related-items"] ytm-continuation-item-renderer.hyr-scope:not(.hyr-allow),
+html.hyr-stop-feed ytm-browse ytm-continuation-item-renderer.hyr-scope:not(.hyr-allow),
+html.hyr-stop-feed ytm-search ytm-continuation-item-renderer.hyr-scope:not(.hyr-allow) {
   display: none !important;
 }
 
