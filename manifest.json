@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Hide YouTube Related",
+  "name": "Related Hider for YouTube",
   "version": "1.5",
   "description": "YouTube 관련 영상 숨기기, 썸네일 회색화, 무한스크롤 막기를 켜고 끕니다.",
   "icons": {
@@ -11,7 +11,7 @@
   },
   "permissions": ["storage"],
   "action": {
-    "default_title": "Hide YouTube Related",
+    "default_title": "Related Hider for YouTube",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -1,4 +1,4 @@
-# Hide YouTube Related
+# Related Hider for YouTube
 
 YouTube의 관련 영상 숨기기, 썸네일 흑백·가리기, 무한스크롤 막기를 켜고 끄는 브라우저 확장 프로그램 (Chrome / Firefox, Manifest V3).
 
