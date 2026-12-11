@@ -53,7 +53,7 @@ YouTube는 Google LLC의 상표이며, 이 확장 프로그램은 Google 또는 
 | 배포 방식 | AMO에 공개 |
 | 지원 플랫폼 | Firefox, Firefox for Android |
 | 카테고리 | Firefox: 기타 / 외관 중 선택, Android: 기타 |
-| 라이선스 | 직접 선택 (예: MIT) |
+| 라이선스 | MIT License |
 | 소스 코드 제출 | 필요 없음 (빌드·압축 과정이 없는 원본 코드) |
 | 개인정보처리방침 | 필요 없음 (`data_collection_permissions: none` 선언됨) |
 | 검토자 메모 | "No build step; files are submitted as-is. Settings are stored with storage.sync only." |

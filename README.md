@@ -24,3 +24,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 버전을 올릴 때는 `manifest.json`의 `version`만 바꾸면 됩니다.
 
 스토어 등록 문구는 [docs/store-listing.md](docs/store-listing.md)에 있습니다.
+
+## 라이선스
+
+[MIT](LICENSE)
