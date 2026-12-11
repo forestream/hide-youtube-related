@@ -1,0 +1,7 @@
+ytd-watch-flexy #related {
+  display: none !important;
+}
+
+yt-thumbnail-view-model {
+  filter: grayscale(100%) !important;
+}

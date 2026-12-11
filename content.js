@@ -1,0 +1,83 @@
+const DEFAULTS = {
+  hideRelated: true,
+  thumbMode: "grayscale", // off | grayscale | box | hide
+  stopComments: true,
+  stopRelated: true,
+  stopFeed: false,
+};
+
+let settings = { ...DEFAULTS };
+
+// 감지 요소가 어느 영역에 있는지. 답글 '더보기'는 원래 버튼 방식이라 건드리지 않음.
+function areaOf(el) {
+  if (el.closest("ytd-comment-replies-renderer")) return null;
+  if (el.closest("ytd-comments")) return "stopComments";
+  if (el.closest("#related")) return "stopRelated";
+  if (el.closest("ytd-browse, ytd-search")) return "stopFeed";
+  return null;
+}
+
+function scan() {
+  // 감지 요소 옆에 '더 보기' 버튼 달기
+  for (const el of document.querySelectorAll("ytd-continuation-item-renderer")) {
+    const area = areaOf(el);
+    if (!area) continue;
+    el.classList.add("hyr-scope");
+    const prev = el.previousElementSibling;
+    const hasBtn = prev && prev.classList.contains("hyr-more");
+    const want = settings[area] && !el.classList.contains("hyr-allow");
+    if (want && !hasBtn) {
+      const btn = document.createElement("button");
+      btn.className = "hyr-more";
+      btn.type = "button";
+      btn.textContent = "더 보기";
+      btn.addEventListener("click", () => {
+        el.classList.add("hyr-allow"); // 이번 한 번만 불러오기 허용
+        btn.remove();
+      });
+      el.before(btn);
+    } else if (!want && hasBtn) {
+      prev.remove();
+    }
+  }
+  // 짝을 잃은 버튼 정리
+  for (const btn of document.querySelectorAll(".hyr-more")) {
+    const next = btn.nextElementSibling;
+    if (!next || next.tagName !== "YTD-CONTINUATION-ITEM-RENDERER") btn.remove();
+  }
+}
+
+let queued = false;
+function queueScan() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    scan();
+  });
+}
+
+function apply(s) {
+  settings = s;
+  const c = document.documentElement.classList;
+  c.toggle("hyr-hide-related", !!s.hideRelated);
+  c.toggle("hyr-thumb-grayscale", s.thumbMode === "grayscale");
+  c.toggle("hyr-thumb-box", s.thumbMode === "box");
+  c.toggle("hyr-thumb-hide", s.thumbMode === "hide");
+  c.toggle("hyr-stop-comments", !!s.stopComments);
+  c.toggle("hyr-stop-related", !!s.stopRelated);
+  c.toggle("hyr-stop-feed", !!s.stopFeed);
+  queueScan();
+}
+
+chrome.storage.sync.get(DEFAULTS, apply);
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "sync") return;
+  chrome.storage.sync.get(DEFAULTS, apply);
+});
+
+new MutationObserver(queueScan).observe(document.documentElement, {
+  childList: true,
+  subtree: true,
+});

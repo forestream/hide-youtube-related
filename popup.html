@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    width: 240px; margin: 0; padding: 14px 16px;
+    font: 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  }
+  h1 { font-size: 14px; margin: 0 0 12px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+  .row + .row, .group { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
+  .group { padding-top: 10px; margin-top: 2px; }
+  .group-label { margin-bottom: 8px; }
+
+  .group + .group { margin-top: 12px; }
+  .row.sub { padding: 6px 0; }
+  .row.sub + .row.sub { border-top: 0; }
+  .hint { opacity: .6; margin-left: 4px; }
+
+  /* 토글 스위치 */
+  .switch { position: relative; width: 36px; height: 20px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider {
+    position: absolute; inset: 0; border-radius: 20px; cursor: pointer;
+    background: #bbb; transition: background .15s;
+  }
+  .slider::before {
+    content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: transform .15s;
+  }
+  .switch input:checked + .slider { background: #e53935; }
+  .switch input:checked + .slider::before { transform: translateX(16px); }
+  .switch input:focus-visible + .slider { outline: 2px solid #e53935; outline-offset: 2px; }
+
+  /* 세그먼트 버튼 */
+  .seg { display: flex; border-radius: 6px; overflow: hidden; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  .seg label { flex: 1; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; text-align: center; padding: 6px 0; cursor: pointer; }
+  .seg label + label span { border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+  .seg input:checked + span { background: #e53935; color: #fff; }
+  .seg input:focus-visible + span { outline: 2px solid #e53935; outline-offset: -2px; }
+</style>
+</head>
+<body>
+  <h1>YouTube 정리</h1>
+
+  <div class="row">
+    <span>관련 영상 숨기기</span>
+    <label class="switch">
+      <input type="checkbox" id="hideRelated">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="group">
+    <div class="group-label">썸네일</div>
+    <div class="seg" role="radiogroup">
+      <label><input type="radio" name="thumbMode" value="off"><span>원본</span></label>
+      <label><input type="radio" name="thumbMode" value="grayscale"><span>흑백</span></label>
+      <label><input type="radio" name="thumbMode" value="box"><span>회색</span></label>
+      <label><input type="radio" name="thumbMode" value="hide"><span>숨김</span></label>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">무한스크롤 막기 <small class="hint">끝에 '더 보기' 버튼 표시</small></div>
+    <div class="row sub">
+      <span>댓글</span>
+      <label class="switch"><input type="checkbox" id="stopComments"><span class="slider"></span></label>
+    </div>
+    <div class="row sub">
+      <span>관련 영상</span>
+      <label class="switch"><input type="checkbox" id="stopRelated"><span class="slider"></span></label>
+    </div>
+    <div class="row sub">
+      <span>홈 · 검색 · 채널 피드</span>
+      <label class="switch"><input type="checkbox" id="stopFeed"><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
