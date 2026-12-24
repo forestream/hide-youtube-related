@@ -3,7 +3,7 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $dist = Join-Path $root 'dist'
-$files = @('manifest.json', 'content.js', 'content.css', 'popup.html', 'popup.js',
+$files = @('manifest.json', '_locales/ko/messages.json', '_locales/en/messages.json', 'content.js', 'content.css', 'popup.html', 'popup.js',
            'icons/icon16.png', 'icons/icon32.png', 'icons/icon48.png', 'icons/icon128.png')
 
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem

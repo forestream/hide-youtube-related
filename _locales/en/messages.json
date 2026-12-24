@@ -1,0 +1,56 @@
+{
+  "extName": {
+    "message": "Related Hider for YouTube"
+  },
+  "extDescription": {
+    "message": "Hide related videos, gray out or hide thumbnails, and stop infinite scroll on YouTube."
+  },
+  "popupTitle": {
+    "message": "Tidy YouTube"
+  },
+  "power": {
+    "message": "Power"
+  },
+  "powerOff": {
+    "message": "Turn extension off"
+  },
+  "powerOn": {
+    "message": "Turn extension on"
+  },
+  "hideRelated": {
+    "message": "Hide related videos"
+  },
+  "thumbnails": {
+    "message": "Thumbnails"
+  },
+  "thumbOff": {
+    "message": "Original"
+  },
+  "thumbGrayscale": {
+    "message": "B&W"
+  },
+  "thumbBox": {
+    "message": "Gray"
+  },
+  "thumbHide": {
+    "message": "Hidden"
+  },
+  "stopScroll": {
+    "message": "Stop infinite scroll"
+  },
+  "stopScrollHint": {
+    "message": "Adds 'Load more'"
+  },
+  "comments": {
+    "message": "Comments"
+  },
+  "relatedVideos": {
+    "message": "Related videos"
+  },
+  "feeds": {
+    "message": "Home · Search · Channel"
+  },
+  "loadMore": {
+    "message": "Load more"
+  }
+}
