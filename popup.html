@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
@@ -61,8 +61,8 @@
 </head>
 <body>
   <header>
-    <h1>YouTube 정리</h1>
-    <button type="button" class="power" id="power" aria-label="전원" aria-pressed="true">
+    <h1 data-i18n="popupTitle"></h1>
+    <button type="button" class="power" id="power" data-i18n-label="power" aria-pressed="true">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
         <path d="M12 3v9"/>
         <path d="M7 6.3a8 8 0 1 0 10 0"/>
@@ -73,7 +73,7 @@
   <fieldset id="options">
 
   <div class="row">
-    <span>관련 영상 숨기기</span>
+    <span data-i18n="hideRelated"></span>
     <label class="switch">
       <input type="checkbox" id="hideRelated">
       <span class="slider"></span>
@@ -81,27 +81,27 @@
   </div>
 
   <div class="group">
-    <div class="group-label">썸네일</div>
+    <div class="group-label" data-i18n="thumbnails"></div>
     <div class="seg" role="radiogroup">
-      <label><input type="radio" name="thumbMode" value="off"><span>원본</span></label>
-      <label><input type="radio" name="thumbMode" value="grayscale"><span>흑백</span></label>
-      <label><input type="radio" name="thumbMode" value="box"><span>회색</span></label>
-      <label><input type="radio" name="thumbMode" value="hide"><span>숨김</span></label>
+      <label><input type="radio" name="thumbMode" value="off"><span data-i18n="thumbOff"></span></label>
+      <label><input type="radio" name="thumbMode" value="grayscale"><span data-i18n="thumbGrayscale"></span></label>
+      <label><input type="radio" name="thumbMode" value="box"><span data-i18n="thumbBox"></span></label>
+      <label><input type="radio" name="thumbMode" value="hide"><span data-i18n="thumbHide"></span></label>
     </div>
   </div>
 
   <div class="group">
-    <div class="group-label">무한스크롤 막기 <small class="hint">끝에 '더 보기' 버튼 표시</small></div>
+    <div class="group-label"><span data-i18n="stopScroll"></span> <small class="hint" data-i18n="stopScrollHint"></small></div>
     <div class="row sub">
-      <span>댓글</span>
+      <span data-i18n="comments"></span>
       <label class="switch"><input type="checkbox" id="stopComments"><span class="slider"></span></label>
     </div>
     <div class="row sub">
-      <span>관련 영상</span>
+      <span data-i18n="relatedVideos"></span>
       <label class="switch"><input type="checkbox" id="stopRelated"><span class="slider"></span></label>
     </div>
     <div class="row sub">
-      <span>홈 · 검색 · 채널 피드</span>
+      <span data-i18n="feeds"></span>
       <label class="switch"><input type="checkbox" id="stopFeed"><span class="slider"></span></label>
     </div>
   </div>

@@ -34,7 +34,7 @@ function scan() {
       const btn = document.createElement("button");
       btn.className = "hyr-more";
       btn.type = "button";
-      btn.textContent = "더 보기";
+      btn.textContent = chrome.i18n.getMessage("loadMore");
       btn.addEventListener("click", () => {
         el.classList.add("hyr-allow"); // 이번 한 번만 불러오기 허용
         btn.remove();
