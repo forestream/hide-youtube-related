@@ -2,7 +2,7 @@
 
 ## 공통 문구
 
-**이름**: Related Hider for YouTube
+**이름**: 유튜브 관련 영상 숨기기 (한국어) / Related Hider for YouTube (영어)
 
 **요약 (Chrome 132자 / AMO 250자 이내)**
 
