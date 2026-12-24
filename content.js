@@ -1,4 +1,5 @@
 const DEFAULTS = {
+  enabled: true, // 전원: 꺼지면 아래 기능이 모두 멈춤
   hideRelated: true,
   thumbMode: "grayscale", // off | grayscale | box | hide
   stopComments: true,
@@ -28,7 +29,7 @@ function scan() {
     el.classList.add("hyr-scope");
     const prev = el.previousElementSibling;
     const hasBtn = prev && prev.classList.contains("hyr-more");
-    const want = settings[area] && !el.classList.contains("hyr-allow");
+    const want = settings.enabled && settings[area] && !el.classList.contains("hyr-allow");
     if (want && !hasBtn) {
       const btn = document.createElement("button");
       btn.className = "hyr-more";
@@ -63,13 +64,14 @@ function queueScan() {
 function apply(s) {
   settings = s;
   const c = document.documentElement.classList;
-  c.toggle("hyr-hide-related", !!s.hideRelated);
-  c.toggle("hyr-thumb-grayscale", s.thumbMode === "grayscale");
-  c.toggle("hyr-thumb-box", s.thumbMode === "box");
-  c.toggle("hyr-thumb-hide", s.thumbMode === "hide");
-  c.toggle("hyr-stop-comments", !!s.stopComments);
-  c.toggle("hyr-stop-related", !!s.stopRelated);
-  c.toggle("hyr-stop-feed", !!s.stopFeed);
+  const on = !!s.enabled;
+  c.toggle("hyr-hide-related", on && !!s.hideRelated);
+  c.toggle("hyr-thumb-grayscale", on && s.thumbMode === "grayscale");
+  c.toggle("hyr-thumb-box", on && s.thumbMode === "box");
+  c.toggle("hyr-thumb-hide", on && s.thumbMode === "hide");
+  c.toggle("hyr-stop-comments", on && !!s.stopComments);
+  c.toggle("hyr-stop-related", on && !!s.stopRelated);
+  c.toggle("hyr-stop-feed", on && !!s.stopFeed);
   queueScan();
 }
 
