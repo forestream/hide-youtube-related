@@ -12,6 +12,11 @@ document.documentElement.lang = chrome.i18n.getUILanguage();
 document.querySelectorAll("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
 document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
 
+// 데스크톱 모양은 그대로 두고 Android에서만 모바일 스타일 적용
+chrome.runtime.getPlatformInfo((info) => {
+  document.documentElement.classList.toggle("android", info.os === "android");
+});
+
 const toggles = ["hideRelated", "stopComments", "stopRelated", "stopFeed"];
 const radios = document.querySelectorAll('input[name="thumbMode"]');
 const power = document.getElementById("power");

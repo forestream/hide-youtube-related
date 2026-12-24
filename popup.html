@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
   :root { color-scheme: light dark; }
   body {
@@ -57,6 +58,17 @@
   .seg label + label span { border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
   .seg input:checked + span { background: #e53935; color: #fff; }
   .seg input:focus-visible + span { outline: 2px solid #e53935; outline-offset: -2px; }
+
+  /* Android Firefox: 팝업이 화면 전체에 열리므로 가로를 채우고 터치하기 좋게 키움 */
+  .android body { width: auto; padding: 18px 20px; font-size: 18px; }
+  .android h1 { font-size: 20px; }
+  .android .row { padding: 14px 0; }
+  .android .seg span { padding: 12px 0; }
+  .android .power { width: 44px; height: 44px; }
+  .android .switch { width: 52px; height: 30px; }
+  .android .slider { border-radius: 30px; }
+  .android .slider::before { width: 26px; height: 26px; }
+  .android .switch input:checked + .slider::before { transform: translateX(22px); }
 </style>
 </head>
 <body>
