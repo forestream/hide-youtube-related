@@ -8,7 +8,22 @@
     width: 240px; margin: 0; padding: 14px 16px;
     font: 13px/1.4 system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
   }
-  h1 { font-size: 14px; margin: 0 0 12px; }
+  h1 { font-size: 14px; margin: 0; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+
+  /* 전원 버튼 */
+  .power {
+    width: 30px; height: 30px; padding: 0; flex: none; cursor: pointer;
+    display: grid; place-items: center;
+    border: 0; border-radius: 50%; background: #bbb; color: #fff;
+    transition: background .15s;
+  }
+  .power[aria-pressed="true"] { background: #e53935; }
+  .power:focus-visible { outline: 2px solid #e53935; outline-offset: 2px; }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  fieldset:disabled { opacity: .4; }
+  fieldset:disabled .slider, fieldset:disabled .seg span { cursor: default; }
   .row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
   .row + .row, .group { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); }
   .group { padding-top: 10px; margin-top: 2px; }
@@ -45,7 +60,17 @@
 </style>
 </head>
 <body>
-  <h1>YouTube 정리</h1>
+  <header>
+    <h1>YouTube 정리</h1>
+    <button type="button" class="power" id="power" aria-label="전원" aria-pressed="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+        <path d="M12 3v9"/>
+        <path d="M7 6.3a8 8 0 1 0 10 0"/>
+      </svg>
+    </button>
+  </header>
+
+  <fieldset id="options">
 
   <div class="row">
     <span>관련 영상 숨기기</span>
@@ -80,6 +105,7 @@
       <label class="switch"><input type="checkbox" id="stopFeed"><span class="slider"></span></label>
     </div>
   </div>
+  </fieldset>
 
   <script src="popup.js"></script>
 </body>
